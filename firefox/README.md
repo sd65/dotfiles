@@ -1,6 +1,6 @@
 # Firefox — icônes de favoris et d'extensions en noir et blanc
 
-`userChrome.css` passe en monochrome les favicons des favoris (barre, menus, side bar) et les icônes des extensions (barres d'outils, menu de débordement, panneau des extensions), ainsi que les onglets épinglés.
+`userChrome.css` passe en monochrome les favicons des favoris (barre, menus, side bar) et les icônes des extensions (barres d'outils, menu de débordement, panneau des extensions), ainsi que les onglets épinglés. Les icônes reprennent leur couleur d'origine au survol ou au focus clavier.
 
 ## Installation
 

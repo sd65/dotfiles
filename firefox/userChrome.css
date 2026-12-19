@@ -99,3 +99,41 @@ toolbarbutton.bookmark-item[image]:not([container], [query], [hostContainer], [t
 .tabbrowser-tab[pinned] .tab-icon-image {
   filter: var(--bw-mono) !important;
 }
+
+
+/* --------------------------------------------------------------------------
+   5. Reveal original colors on hover / focus
+   -------------------------------------------------------------------------- */
+
+/* Bookmark toolbar and app-menu subview bookmarks: hovering the button box
+   brings the favicon's color back. */
+toolbarbutton.bookmark-item[image]:not([container], [query], [hostContainer], [tagContainer]):is(:hover, :focus-visible) > .toolbarbutton-icon,
+toolbarbutton.bookmark-item[image]:not([container], [query], [hostContainer], [tagContainer]):is(:hover, :focus-visible) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  filter: none !important;
+}
+
+/* Bookmarks menu and folder dropdowns: highlighted or keyboard-focused items. */
+:is(menu, menuitem).bookmark-item[image]:not([container], [query], [hostContainer], [tagContainer]):is(:hover, [_moz-menuactive], :focus-visible) > :is(.menu-icon, .menu-iconic-icon) {
+  filter: none !important;
+}
+
+/* Bookmarks sidebar: hovered or keyboard-focused row. */
+@-moz-document url("chrome://browser/content/sidebar/sidebar-bookmarks.html") {
+  .fxview-tab-row-main:is(:hover, :focus-visible) .fxview-tab-row-favicon.icon {
+    filter: none !important;
+  }
+}
+
+/* Extension buttons on toolbars and in the overflow menu: hovering the button
+   box (or opening its popup) restores the icon's original colors. */
+:is(.unified-extensions-item-action-button, .webextension-browser-action):is(:hover, :focus-visible, [open]) > .toolbarbutton-icon,
+:is(.unified-extensions-item-action-button, .webextension-browser-action):is(:hover, :focus-visible, [open]) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  filter: none !important;
+}
+
+/* Extension rows in the puzzle-piece Extensions panel: color returns while the
+   row is hovered or has keyboard focus. */
+.unified-extensions-item:is(:hover, :focus-within) .unified-extensions-item-icon,
+.unified-extensions-item-action-button:is(:hover, :focus-visible) > .unified-extensions-item-icon {
+  filter: none !important;
+}
