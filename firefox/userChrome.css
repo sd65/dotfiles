@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Firefox — Black & White Bookmark + Extension Icons
+   userChrome.css for current Firefox (selectors checked against Firefox 162).
+
+   SETUP
+   1. Open about:config and set
+        toolkit.legacyUserProfileCustomizations.stylesheets = true
+   2. Save this file as
+        <Firefox profile>/chrome/userChrome.css
+      (about:support -> Profile Folder -> open the "chrome" folder)
+   3. Quit Firefox completely and start it again.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Tunables
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* 1 = plain grayscale; higher = punchier and closer to pure black/white.
+     Suggested: 1.2 (soft), 1.35 (bold), 1.6 (very hard).
+     For a stark 1-bit stencil look use  --bw-contrast: 40;
+     and  --bw-brightness: 1.1;  — some colorful favicons will lose detail. */
+  --bw-contrast: 1.2;
+
+  /* 1 = unchanged. Applied before contrast, so it also shifts the cutoff
+     when a very large contrast value is used. */
+  --bw-brightness: 1;
+
+  /* Shared monochrome filter. */
+  --bw-mono: grayscale(1) brightness(var(--bw-brightness))
+             contrast(var(--bw-contrast));
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Bookmark favicons
+   -------------------------------------------------------------------------- */
+
+/* Bookmarks on the bookmarks toolbar and in the app-menu/hamburger bookmark
+   subview. Only real favicons ([image]) are filtered; folder, query and smart
+   bookmark icons are built-in SVGs that already follow the theme's text color. */
+toolbarbutton.bookmark-item[image]:not([container], [query], [hostContainer], [tagContainer]) > .toolbarbutton-icon,
+toolbarbutton.bookmark-item[image]:not([container], [query], [hostContainer], [tagContainer]) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  filter: var(--bw-mono) !important;
+}
+
+/* Favicons in the Bookmarks menu, toolbar folder dropdowns ("Other bookmarks",
+   etc.) and the bookmarks chevron overflow list.
+   .menu-icon is the current element; .menu-iconic-icon keeps older Firefox
+   versions working too. */
+:is(menu, menuitem).bookmark-item[image]:not([container], [query], [hostContainer], [tagContainer]) > :is(.menu-icon, .menu-iconic-icon) {
+  filter: var(--bw-mono) !important;
+}
+
+/* The filled star in the address bar / page-action panel: use the normal
+   toolbar icon color instead of the blue "attention" color.
+   Delete this block if you want to keep the blue star. */
+#star-button[starred],
+#pageAction-panel-bookmark[starred] {
+  fill: var(--toolbarbutton-icon-fill, currentColor) !important;
+}
+
+/* Favicons in the Bookmarks sidebar (the newer HTML sidebar, Firefox 151+).
+   Folder and chevron icons there are built-in theme-colored SVGs and already
+   monochrome, so they are deliberately left alone. */
+@-moz-document url("chrome://browser/content/sidebar/sidebar-bookmarks.html") {
+  .fxview-tab-row-favicon.icon {
+    filter: var(--bw-mono, grayscale(1) contrast(1.2)) !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Extension icons
+   -------------------------------------------------------------------------- */
+
+/* Extension buttons pinned to any toolbar, in the overflow menu and in the
+   customization palette. Only the icon is filtered, not the whole button, so
+   hover backgrounds and notification badges keep working normally. */
+:is(.unified-extensions-item-action-button, .webextension-browser-action) > .toolbarbutton-icon,
+:is(.unified-extensions-item-action-button, .webextension-browser-action) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  filter: var(--bw-mono) !important;
+}
+
+/* Icons inside the puzzle-piece Extensions panel. */
+.unified-extensions-item-icon {
+  filter: var(--bw-mono) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Pinned tab favicons
+   -------------------------------------------------------------------------- */
+
+/* Favicons of pinned tabs — horizontal tab strip, vertical tabs and the
+   pinned-tabs container. Firefox's small audio/note overlays on pinned tabs
+   already use theme colors, so only the favicon itself needs filtering. */
+.tabbrowser-tab[pinned] .tab-icon-image {
+  filter: var(--bw-mono) !important;
+}
